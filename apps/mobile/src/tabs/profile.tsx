@@ -1,6 +1,6 @@
 // Onglet Profil : compte, préférences, données locales.
 import { useState } from 'react';
-import { AppState, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { AppState, Linking, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Constants from 'expo-constants';
 import { getAppIconName, setAlternateAppIcon, supportsAlternateIcons } from 'expo-alternate-app-icons';
@@ -12,6 +12,8 @@ import { PALETTES, PALETTE_IDS, fonts, notifColor, radius, themeOf, useTheme, ty
 import { Mark } from '../logo';
 import { Group, Row, Segmented, Toggle, initial, showDialog } from '../ui';
 import { LocalDataNotice } from './activity';
+
+const SOURCE_URL = 'https://github.com/m335671/Scatter';
 
 export function ProfileTab() {
   const t = useTheme();
@@ -129,6 +131,11 @@ export function ProfileTab() {
       </Group>
 
       <Text style={{ fontFamily: fonts.monoMedium, fontSize: 12, color: t.textDim, textAlign: 'center', marginTop: 8 }}>SCATTER · v{Constants.expoConfig?.version}</Text>
+      {/* Mentions légales exigées par l'AGPL : licence et accès au code source. */}
+      <Text accessibilityRole="link" onPress={() => Linking.openURL(SOURCE_URL).catch(() => {})}
+        style={{ fontFamily: fonts.medium, fontSize: 12, color: t.textDim, textAlign: 'center', textDecorationLine: 'underline' }}>
+        Logiciel libre (AGPL-3.0) · code source
+      </Text>
     </ScrollView>
   );
 }

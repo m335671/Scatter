@@ -87,4 +87,8 @@ The "App mobile" workflow builds the APK and publishes it in a Release (`scatter
 
 ## License
 
-[GNU AGPL v3](LICENSE). You can use, modify and redistribute the code, including to run your own server. In return, any modified version must stay under the same license. This also applies to a server made available over a network: its code must be published.
+[GNU AGPL v3](LICENSE), with [additional terms](ADDITIONAL-TERMS.md). You can use, modify and redistribute the code, including to run your own server. In return:
+
+- any modified version must stay under the same license, and its code must be published, including for a server made available over a network;
+- it must show "Based on Scatter by m335671" with a link to this repository, in the app and in its README;
+- it must use its own name, logo and icons: "Scatter" and its visuals are not licensed.

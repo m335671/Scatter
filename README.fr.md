@@ -85,4 +85,8 @@ Le workflow « App mobile » compile l'APK et le publie dans une Release (`scatt
 
 ## Licence
 
-[GNU AGPL v3](LICENSE). Tu peux utiliser, modifier et redistribuer le code, y compris pour faire tourner ton propre serveur. En échange, toute version modifiée doit rester sous la même licence. Ça vaut aussi pour un serveur mis à disposition sur le réseau : son code doit être publié.
+[GNU AGPL v3](LICENSE), avec des [conditions additionnelles](ADDITIONAL-TERMS.md#version-française). Tu peux utiliser, modifier et redistribuer le code, y compris pour faire tourner ton propre serveur. En échange :
+
+- toute version modifiée reste sous la même licence, et son code doit être publié, y compris pour un serveur mis à disposition sur le réseau ;
+- elle affiche « Based on Scatter by m335671 » avec un lien vers ce dépôt, dans l'app et dans son README ;
+- elle prend son propre nom, son propre logo et ses propres icônes : « Scatter » et ses visuels ne sont pas sous licence.

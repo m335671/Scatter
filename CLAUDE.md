@@ -1,6 +1,6 @@
 # Scatter (ex « Keep Runni'n »)
 
-Jeu de manhunt mobile en conditions réelles, entre amis. Open source, gratuit, sans achats. Dépôt public `m335671/Scatter`, licence AGPL-3.0, branche `main`.
+Jeu de manhunt mobile en conditions réelles, entre amis. Open source, gratuit, sans achats. Dépôt public `m335671/Scatter`, licence AGPL-3.0 avec conditions additionnelles (`ADDITIONAL-TERMS.md` : attribution visible, nom et logo réservés), branche `main`. Le Profil affiche la mention de licence et le lien vers le code source : à garder.
 
 ## Règles de travail (à respecter)
 
