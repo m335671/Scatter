@@ -1,6 +1,6 @@
 # Scatter (ex « Keep Runni'n »)
 
-Jeu de manhunt mobile en conditions réelles, entre amis. Open source, gratuit, sans achats. Dépôt public `m335671/Scatter`, licence AGPL-3.0, branche `main`.
+Jeu de manhunt mobile en conditions réelles, entre amis. Open source, gratuit, sans achats. Dépôt public `m335671/Scatter`, licence AGPL-3.0 avec conditions additionnelles (`ADDITIONAL-TERMS.md` : attribution visible, nom et logo réservés), branche `main`. Le Profil affiche la mention de licence et le lien vers le code source : à garder.
 
 ## Règles de travail (à respecter)
 
@@ -12,6 +12,7 @@ Jeu de manhunt mobile en conditions réelles, entre amis. Open source, gratuit, 
 - **Commits** : un commit par changement cohérent, message en français. Les pousser sur `main` seulement quand l'utilisateur le demande.
 - **Versions** : quand l'utilisateur demande un push sur `main`, publier aussi une nouvelle version (tag `vX.Y.Z`, mineure par défaut). Un tag ne construit que l'APK. Un push sur `main` reconstruit l'image serveur.
 - **Jamais d'IPA jusqu'à nouvel ordre** : ni case `ios` cochée, ni autre moyen (environ 100 min macOS décomptées, ×10 sur un dépôt privé, quota gratuit de 2 000 min/mois).
+- **README** : en anglais (`README.md`, celui que GitHub affiche) et en français (`README.fr.md`). Les tenir à jour ensemble.
 - **`CONTRIBUER.md`** : ne pas le suivre dans git (il est gitignoré). Il est en partie périmé ; la référence, c'est ce fichier-ci.
 - **Mises à jour du serveur** : l'utilisateur les fait lui-même, avec `docker compose pull && docker compose up -d`. Après un push, lui dire que l'image est prête, puis vérifier `/version` sur son domaine (noté dans la mémoire privée de Claude, jamais dans le dépôt).
 - **Distribution** : l'app n'est distribuée qu'en dernière version, donc pas de compatibilité avec les anciennes versions de l'app. Une vérification de version viendra avant le Play Store.
