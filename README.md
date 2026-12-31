@@ -1,64 +1,68 @@
 # Scatter
 
-Jeu de chasse à l'homme sur mobile, à jouer dehors entre amis. Des chasseurs traquent des fugitifs sur une vraie carte, dans une zone qui rétrécit. On capture en scannant le QR code du fugitif.
+🇫🇷 [Version française](README.fr.md)
 
-Gratuit, open source, sans pub ni achats. Pas d'e-mail pour jouer : un pseudo suffit.
+A mobile manhunt game to play outdoors with friends. Hunters track fugitives on a real map, inside a shrinking zone. You catch a fugitive by scanning their QR code.
 
-## Le jeu
+Free, open source, no ads, no purchases. No e-mail needed to play: a username is enough.
 
-- **Salon** : l'hôte crée une partie et partage un code de 6 caractères (ou son QR). Chacun se met « prêt », l'hôte lance.
-- **Rôles** : chasseur, fugitif ou au hasard. L'hôte peut aussi fixer le nombre de chasseurs.
-- **Modes** :
-  - **Classique** : un fugitif attrapé devient spectateur ;
-  - **Zombie** : un fugitif attrapé devient chasseur ;
-  - **Dispersion**, avec l'un ou l'autre : tout le monde part sans rôle, et les rôles sont tirés au sort à la fin de la course.
-- **Pings** : chacun voit son équipe en direct. L'équipe adverse n'apparaît qu'aux pings. Les chasseurs voient où étaient les fugitifs une minute plus tôt.
-- **Zone** : elle rétrécit par paliers. Un fugitif qui en sort est visible en direct, puis éliminé s'il ne revient pas.
-- **Radio** : messages rapides par équipe ou à tous, et annonces de la partie.
-- **Entraînement** : une partie solo contre des bots, avec accélération du temps.
-- **Stats** : gardées uniquement sur le téléphone, avec export.
+## The game
 
-## Installer
+- **Lobby**: the host creates a game and shares a 6-character code (or its QR code). Everyone marks themselves "ready", then the host starts.
+- **Roles**: hunter, fugitive or random. The host can also set the number of hunters.
+- **Modes**:
+  - **Classic**: a caught fugitive becomes a spectator;
+  - **Zombie**: a caught fugitive becomes a hunter;
+  - **Dispersion**, with either one: everyone starts without a role, and roles are drawn at the end of the head start.
+- **Pings**: you see your own team live. The other team only shows up on pings. Hunters see where the fugitives were one minute earlier.
+- **Zone**: it shrinks step by step. A fugitive who leaves it is shown live, then eliminated if they do not come back.
+- **Radio**: quick messages to your team or to everyone, plus game announcements.
+- **Training**: a solo game against bots, with time speed-up.
+- **Stats**: kept only on the phone, with export.
 
-- **Android** : télécharger `scatter-vX.Y.Z.apk` dans les [Releases](../../releases) et l'installer (autoriser les sources inconnues).
-- **iPhone** : pas encore distribué. Voir [docs/IOS.md](docs/IOS.md) pour compiler et installer soi-même.
+The app is in French for now.
 
-Au premier lancement, l'app demande l'adresse du serveur et vérifie qu'elle répond. Pour jouer entre amis, il suffit qu'un membre du groupe héberge le serveur (voir plus bas). L'adresse se change ensuite dans Profil → Serveur.
+## Install
+
+- **Android**: download `scatter-vX.Y.Z.apk` from the [Releases](../../releases) and install it (allow unknown sources).
+- **iPhone**: not distributed yet. See [docs/IOS.md](docs/IOS.md) to build and install it yourself.
+
+On first launch, the app asks for the server address and checks that it answers. To play with friends, one person in the group only needs to host the server (see below). The address can be changed later in Profile → Server.
 
 ## Structure
 
-| Dossier | Contenu |
+| Folder | Contents |
 |---|---|
-| `packages/shared` | Règles, schémas zod des messages, types et géo partagés. |
-| `apps/server` | Node 22 + Socket.IO. Les parties vivent en mémoire, les comptes sont dans SQLite (`node:sqlite`). |
-| `apps/mobile` | Expo (React Native), carte MapLibre avec les tuiles OpenFreeMap. |
+| `packages/shared` | Rules, zod message schemas, shared types and geo helpers. |
+| `apps/server` | Node 22 + Socket.IO. Games live in memory, accounts in SQLite (`node:sqlite`). |
+| `apps/mobile` | Expo (React Native), MapLibre map with OpenFreeMap tiles. |
 
-## Serveur
+## Server
 
 ```sh
 npm ci
 npm run server   # port 3000
-npm test         # moteur de jeu + bout en bout avec un vrai serveur
+npm test         # game engine + end-to-end tests with a real server
 ```
 
-### Héberger avec Docker
+### Hosting with Docker
 
-Chaque push sur `main` publie l'image `ghcr.io/m335671/scatter:latest`, après les tests. Sur le serveur, seul `docker-compose.yml` est nécessaire :
+Every push to `main` publishes the image `ghcr.io/m335671/scatter:latest`, once the tests pass. On the server, only `docker-compose.yml` is needed:
 
 ```sh
 docker compose pull && docker compose up -d
 curl http://localhost:3022/health
 ```
 
-- **Mise à jour** : relancer la même commande.
-- **Derrière un reverse proxy** (Nginx Proxy Manager, NPMPlus…) : proxy vers `http://<ip>:3022`, avec les **WebSockets activés**.
-- **Variables** :
-  - `KR_PORT` : port publié, 3022 par défaut ;
-  - `TZ` : fuseau horaire.
-- **Données** : les comptes et la sauvegarde des parties sont dans le volume `/data`.
-- **Image locale** : `docker build -t scatter -f apps/server/Dockerfile .`
+- **Update**: run the same command again.
+- **Behind a reverse proxy** (Nginx Proxy Manager, NPMPlus…): proxy to `http://<ip>:3022`, with **WebSockets enabled**.
+- **Variables**:
+  - `KR_PORT`: published port, 3022 by default;
+  - `TZ`: time zone.
+- **Data**: accounts and the game save live in the `/data` volume.
+- **Local image**: `docker build -t scatter -f apps/server/Dockerfile .`
 
-## Compiler l'app Android
+## Building the Android app
 
 ```sh
 cd apps/mobile
@@ -67,20 +71,20 @@ cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 # → android/app/build/outputs/apk/release/app-release.apk
 ```
 
-Sous Windows :
-- **Apostrophe dans le chemin** : compiler depuis un chemin sans apostrophe, car le `'` casse CMake (`git worktree add C:/dev/scatter`).
-- **Chemins de plus de 260 caractères** : installer CMake 3.31.6 avec le SDK Manager, puis ajouter `cmake.dir=<sdk>/cmake/3.31.6` dans `android/local.properties`. C'est à refaire après chaque `prebuild --clean`.
+On Windows:
+- **Apostrophe in the path**: build from a path without an apostrophe, as `'` breaks CMake (`git worktree add C:/dev/scatter`).
+- **Paths longer than 260 characters**: install CMake 3.31.6 with the SDK Manager, then add `cmake.dir=<sdk>/cmake/3.31.6` to `android/local.properties`. Redo this after every `prebuild --clean`.
 
-Compilé ainsi, l'APK est signé avec la clé de debug : ça suffit pour l'installer à la main. Les APK des Releases sont signés avec la clé Scatter, que seul le CI connaît. Facultatif : `EXPO_PUBLIC_SERVER_URL=https://…` au moment du `prebuild` pré-remplit l'écran du serveur.
+An APK built this way is signed with the debug key, which is enough to install it by hand. Release APKs are signed with the Scatter key, known only to the CI. Optional: `EXPO_PUBLIC_SERVER_URL=https://…` at `prebuild` time pre-fills the server screen.
 
-## Publier une version
+## Publishing a version
 
 ```sh
 git tag v1.2.0 && git push origin v1.2.0
 ```
 
-Le workflow « App mobile » compile l'APK et le publie dans une Release (`scatter-v1.2.0.apk`). L'IPA (non signée, compilée sur macOS) ne se construit qu'en lançant le workflow à la main, en cochant `ios`.
+The "App mobile" workflow builds the APK and publishes it in a Release (`scatter-v1.2.0.apk`). The IPA (unsigned, built on macOS) is only built when the workflow is run by hand with `ios` checked.
 
-## Licence
+## License
 
-[GNU AGPL v3](LICENSE). Tu peux utiliser, modifier et redistribuer le code, y compris pour faire tourner ton propre serveur. En échange, toute version modifiée doit rester sous la même licence. Ça vaut aussi pour un serveur mis à disposition sur le réseau : son code doit être publié.
+[GNU AGPL v3](LICENSE). You can use, modify and redistribute the code, including to run your own server. In return, any modified version must stay under the same license. This also applies to a server made available over a network: its code must be published.
